@@ -12,3 +12,10 @@ class registrationDb(models.Model):
     email = models.CharField(max_length=100, null=True, blank=True)
     password = models.CharField(max_length=100, null=True, blank=True)
     re_password= models.CharField(max_length=100, null=True, blank=True)
+class cartDb(models.Model):
+    Username = models.CharField(max_length=100,null=True,blank=True)
+    ProductName = models.CharField(max_length=100,null=True,blank=True)
+    Quantity = models.IntegerField(null=True,blank=True)
+    price = models.IntegerField(null=True,blank=True)
+    Total_price = models.IntegerField(null=True,blank=True)
+    Prod_image = models.ImageField(upload_to="image_profile",null=True,blank=True)

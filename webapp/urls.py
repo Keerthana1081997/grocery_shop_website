@@ -1,3 +1,5 @@
+from os import name
+
 from django.urls import path
 from webapp import views
 
@@ -18,5 +20,9 @@ urlpatterns = [
     path('privacy/',views.privacy,name='privacy'),
     path('return_policy/',views.return_policy,name='return_policy'),
     path('faq/',views.faq,name='faq'),
+    path('user_logout/',views.user_logout,name='user_logout'),
+    path('save_cart/',views.save_cart, name='save_cart'),
+    path('del_cart/<int:car_id>/',views.delete_cart_pro,name='del_cart'),
+    path('single/',views.single, name='single')
 
 ]

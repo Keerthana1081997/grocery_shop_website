@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from adminapp.models import categoryDb,productDb
 from webapp.models import *
 
+
 # Create your views here.
 
 def home_page(request):
@@ -32,7 +33,7 @@ def products_page(request):
     return render(request,'Products.html',context)
 def filtered_page(request, cat_name):
     filtered = productDb.objects.filter(prod_category=cat_name)
-    categories = categoryDb.objects.all
+    categories = categoryDb.objects.all()
     feat_prod = productDb.objects.all()[:4]
     context ={
         'filtered': filtered,
@@ -54,7 +55,8 @@ def single_page(request, pro_id):
     }
     return render(request,'Single_Item.html', context)
 def cart_page(request):
-    return render(request,'Cart.html')
+    products=cartDb.objects.all()
+    return render(request,'Cart.html', {'products':products})
 def checkout_page(request):
     return render(request,'Checkout.html')
 def user_registration(request):
@@ -107,4 +109,32 @@ def privacy(request):
     return render(request,'privacy.html')
 def faq(request):
     return render(request,'faq.html')
+def user_logout(request):
+    del request.session["name"]
+    del request.session["password"]
+    return redirect(user_registration)
 
+
+
+def save_cart(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        product_name= request.POST.get("p_name")
+        quantity = request.POST.get("quantity")
+        price = request.POST.get("price")
+        total_price = request.POST.get("total")
+        products = productDb.objects.filter(prod_name = product_name).first()
+        img= products.prod_image if products else None
+        obj= cartDb(Username=username,ProductName=product_name,Quantity=quantity,price=price,
+                    Total_price=total_price,Prod_image =img)
+        obj.save()
+        return redirect(cart_page)
+
+
+def delete_cart_pro(request,car_id):
+    cdata = contactdb.objects.filter(id=car_id)
+    cdata.delete()
+    return redirect(cart_page)
+
+def single(request):
+    return render(request,'single.html')
