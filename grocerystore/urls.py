@@ -25,7 +25,7 @@ from . import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('adminapp/', include(adminapp.urls)),
-    path('webapp/',include(webapp.urls)),
+    path('',include(webapp.urls)),
 
 ]
 urlpatterns+=staticfiles_urlpatterns()

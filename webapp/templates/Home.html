@@ -81,7 +81,9 @@
                              {% if request.session.name %}
                             <a href="{% url 'cart' %}" class="position-relative me-4 my-auto">
                                 <i class="fa fa-shopping-bag fa-2x"></i>
-                                <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">3</span>
+                                <span class="position-absolute bg-secondary rounded-circle
+                                 d-flex align-items-center justify-content-center text-dark px-1"
+                                      style="top: -5px; left: 15px; height: 20px; min-width: 20px;">{{cart_total}}</span>
                             </a>
                              <a href="{% url 'user_reg' %}" class="my-auto">
                                <span>Welcome {{request.session.name}}</span>
@@ -1099,6 +1101,28 @@
 
     <!-- Template Javascript -->
     <script src="{% static 'web/js/main.js' %}"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{i}}', '' , 'success');
+            </script>
+        {% elif i.tags == 'error' %}
+            <script>
+                swal('{{i}}', '' , 'error');
+            </script>
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{i}}', '' , 'warning');
+            </script>
+        {% else %}
+            <script>
+                swal('{{i}}', '' , 'info');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
     </body>
 
 </html>

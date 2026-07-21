@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate,login
 from adminapp.models import *
 from webapp.models import contactdb
+from django.contrib import messages
 
 # Create your views here.
 
@@ -23,6 +24,7 @@ def save_category(request):
         img = request.FILES['image']
         obj = categoryDb(name=name,descr=descr,image=img)
         obj.save()
+        messages.success(request,"Category Added Successfully")
         return redirect(add_category)
 
 def edit_category(request,c_id):
@@ -32,6 +34,7 @@ def edit_category(request,c_id):
 def delete_category(request,c_id):
     data = categoryDb.objects.filter(id=c_id)
     data.delete()
+    messages.success(request, "Category Deleted Successfully")
     return redirect(view_category)
 def update_category(request,c_id):
     if request.method == "POST":
@@ -46,6 +49,7 @@ def update_category(request,c_id):
             file =categoryDb.objects.get(id=c_id).image
 
         categoryDb.objects.filter(id=c_id).update(name=name, descr=descr, image=file)
+        messages.success(request, "Category Updated Successfully")
         return redirect(view_category)
 
 def login_page(request):
@@ -61,12 +65,15 @@ def admin_login(request):
                 login(request,x)
                 request.session["username"] =uname
                 request.session["password"] = pswd
+                messages.success(request, "Welcome to Grocery Admin Dashboard")
                 print("Login Successful")
                 return redirect(dashboard)
             else:
+                messages.warning(request, "Incorrect Username or Password")
                 print("Please enter the correct username and password")
                 return redirect(login_page)
         else:
+            messages.success(request, "Username doesn't exist")
             print("Username not found")
             return redirect(login_page)
 
@@ -75,7 +82,7 @@ def admin_logout(request):
     del request.session["password"]
     return redirect(login_page)
 
-            # ******     Products     *******
+            # * * * * * * * * * * * * * * * * *     Products     * * * * * * * * * * * * * * * * * * * * * * * *
 
 def add_products(request):
     categories = categoryDb.objects.all()
@@ -93,6 +100,7 @@ def save_products(request):
         obj = productDb(prod_category=prod_category,prod_name=prod_name,prod_descr=prod_descr,
                          prod_price=prod_price,prod_image=prod_image)
         obj.save()
+        messages.success(request, "Product Added Successfully")
         return redirect(add_products)
 
 def edit_products(request,p_id):
@@ -103,6 +111,7 @@ def edit_products(request,p_id):
 def delete_products(request,p_id):
     pdata = productDb.objects.filter(id=p_id)
     pdata.delete()
+    messages.success(request, "Product Deleted Successfully")
     return redirect(view_products)
 def update_products(request,p_id):
     if request.method == "POST":

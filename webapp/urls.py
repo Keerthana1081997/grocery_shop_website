@@ -4,7 +4,7 @@ from django.urls import path
 from webapp import views
 
 urlpatterns = [
-    path('home/', views.home_page, name='home'),
+    path('', views.home_page, name='home'),
     path('about/', views.about_page, name='about'),
     path('contact/',views.contact_page, name='contact'),
     path('products/', views.products_page, name='products'),
@@ -22,7 +22,10 @@ urlpatterns = [
     path('faq/',views.faq,name='faq'),
     path('user_logout/',views.user_logout,name='user_logout'),
     path('save_cart/',views.save_cart, name='save_cart'),
-    path('del_cart/<int:car_id>/',views.delete_cart_pro,name='del_cart'),
-    path('single/',views.single, name='single')
+    path('delete_cart/<int:car_id>/',views.delete_cart,name='delete_cart'),
+    path('save_order/',views.save_order,name='save_order'),
+    path('payment/',views.payment, name='payment'),
+    path('success_alert/',views.success_alert,name='success_alert'),
+
 
 ]
